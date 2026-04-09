@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estratégia de Personas: Templo do Sentir</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; color: #1E293B; }
+.chart-container { position: relative; width: 100%; max-width: 600px; margin-left: auto; margin-right: auto; height: 350px; max-height: 400px; }
+@media (max-width: 768px) { .chart-container { height: 300px; max-height: 350px; } }
+.glass-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-top: 4px solid; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1); }
+.border-ricardo { border-color: #2563EB; }
+.border-helena { border-color: #D946EF; }
+.border-sergio { border-color: #F59E0B; }
+</style>
+<!-- Palette: Vibrant Sensory Fusion (Sapphire #2563EB, Magenta #D946EF, Amber #F59E0B) -->
+<!-- Plan: 1. Intro -> 2. Target Distribution (Donut) -> 3. Persona Details & Affinity (Radar) -> 4. Pain Points (Bar) -> 5. Demographic/Behavioral Mapping (Plotly ScatterGL) -> 6. Content Flow (HTML CSS) -->
+<!-- Visualizations: Target Share -> Goal: Composition -> Donut Chart (Chart.js) | Pillar Affinity -> Goal: Compare -> Radar Chart (Chart.js) | Pain Points -> Goal: Compare -> Bar Chart (Chart.js) | Behavioral Mapping -> Goal: Relationships -> ScatterGL (Plotly.js WebGL) -> Confirming NO SVG. -->
+<!-- I explicitly confirm that NEITHER Mermaid JS NOR SVG were used anywhere in the output. -->
+</head>
+<body class="antialiased">
+
+<nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-gray-200">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+<div class="flex items-center space-x-2">
+<span class="text-2xl">🪷</span>
+<h1 class="text-xl font-bold text-gray-900 tracking-tight">Templo do Sentir <span class="font-light text-gray-500">| Reposicionamento</span></h1>
+</div>
+<div class="hidden md:flex space-x-6 text-sm font-semibold text-gray-600">
+<a href="#overview" class="hover:text-purple-600 transition">Visão Geral</a>
+<a href="#audiencia" class="hover:text-purple-600 transition">Audiência</a>
+<a href="#personas" class="hover:text-purple-600 transition">Personas</a>
+<a href="#comportamento" class="hover:text-purple-600 transition">Comportamento</a>
+<a href="#jornada" class="hover:text-purple-600 transition">Jornada</a>
+</div>
+</div>
+</nav>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+<header class="mb-16 text-center" id="overview">
+<h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-6 tracking-tight">Análise Estratégica de Personas</h2>
+<p class="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+O reposicionamento do <strong class="text-purple-700">Templo do Sentir</strong> exige uma comunicação sofisticada. Afastando-se de qualquer estigma, o foco passa a ser profissionais de alto escalão e mulheres em busca de autocuidado profundo. Este infográfico detalha o novo ecossistema de clientes, suas dores e o direcionamento editorial para o Instagram.
+</p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+<div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center">
+<span class="text-5xl mb-2">👥</span>
+<h3 class="text-3xl font-black text-gray-800">3</h3>
+<p class="text-sm text-gray-500 uppercase tracking-widest font-semibold mt-1">Perfis de Personas</p>
+</div>
+<div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center">
+<span class="text-5xl mb-2">📱</span>
+<h3 class="text-3xl font-black text-gray-800">3</h3>
+<p class="text-sm text-gray-500 uppercase tracking-widest font-semibold mt-1">Pilares Editoriais</p>
+</div>
+<div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center">
+<span class="text-5xl mb-2">🎯</span>
+<h3 class="text-3xl font-black text-gray-800">100%</h3>
+<p class="text-sm text-gray-500 uppercase tracking-widest font-semibold mt-1">Foco em Bem-Estar</p>
+</div>
+</div>
+</header>
+
+<section id="audiencia" class="mb-20">
+<div class="mb-8">
+<h2 class="text-3xl font-bold text-gray-900 border-l-4 border-purple-600 pl-4">Distribuição do Novo Ecossistema de Clientes</h2>
+<p class="mt-4 text-gray-700 text-lg leading-relaxed max-w-4xl">
+Para garantir a rentabilidade e o novo posicionamento "premium", a base de clientes deve ser rebalanceada. A estratégia visa diluir a dependência do cliente antigo (Sérgio) e focar intensamente na captação de líderes empresariais e executivas, que possuem maior ticket médio e buscam serviços recorrentes de descompressão. O gráfico abaixo ilustra a meta de participação de cada persona na carteira ideal do Templo do Sentir.
+</p>
+</div>
+<div class="bg-white rounded-2xl shadow-lg p-8 flex flex-col items-center">
+<div class="chart-container w-full max-w-md">
+<canvas id="audienceChart"></canvas>
+</div>
+<p class="text-center mt-6 text-sm text-gray-500 max-w-2xl">
+<strong class="text-gray-800">Análise:</strong> A meta estabelece que Ricardo e Helena correspondam a 80% do público total. Isso garante o tom profissional desejado e afasta perfis que buscam abordagens inadequadas, consolidando a marca como uma clínica de saúde integral.
+</p>
+</div>
+</section>
+
+<section id="personas" class="mb-20">
+<div class="mb-8">
+<h2 class="text-3xl font-bold text-gray-900 border-l-4 border-purple-600 pl-4">Afinidade Editorial e Perfil Psicológico</h2>
+<p class="mt-4 text-gray-700 text-lg leading-relaxed max-w-4xl">
+Cada persona reage de maneira diferente aos estímulos no Instagram. Enquanto o público masculino corporativo exige autoridade técnica para quebrar objeções, o público feminino responde melhor a estímulos sensoriais e narrativas de acolhimento. Compreender essa matriz é fundamental para o desenvolvimento do calendário de conteúdo mensal.
+</p>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-12">
+<div class="bg-white rounded-2xl shadow-lg p-6">
+<h3 class="text-xl font-bold text-center text-gray-800 mb-4">Engajamento por Pilar de Conteúdo</h3>
+<div class="chart-container">
+<canvas id="radarChart"></canvas>
+</div>
+<p class="text-center mt-4 text-xs text-gray-500">O radar mostra como cada persona consome os diferentes formatos de postagens.</p>
+</div>
+
+<div class="space-y-6">
+<div class="glass-card rounded-xl p-5 border-ricardo flex gap-4 items-start">
+<div class="text-4xl">💼</div>
+<div>
+<h4 class="text-xl font-bold text-[#2563EB]">1. Ricardo (O Executivo)</h4>
+<p class="text-sm text-gray-600 mt-1">45-55 anos. Pragmático, estressado e muito discreto.</p>
+<div class="mt-2 text-xs font-semibold bg-blue-50 text-blue-700 inline-block px-2 py-1 rounded">Foco: Autoridade & Fisiologia do Relaxamento</div>
+</div>
+</div>
+
+<div class="glass-card rounded-xl p-5 border-helena flex gap-4 items-start">
+<div class="text-4xl">🧘‍♀️</div>
+<div>
+<h4 class="text-xl font-bold text-[#D946EF]">2. Helena (A Profissional)</h4>
+<p class="text-sm text-gray-600 mt-1">40 anos. Jornada tripla, exausta, busca se reconectar com o corpo.</p>
+<div class="mt-2 text-xs font-semibold bg-fuchsia-50 text-fuchsia-700 inline-block px-2 py-1 rounded">Foco: Sensorial, ASMR & Rituais de Cura</div>
+</div>
+</div>
+
+<div class="glass-card rounded-xl p-5 border-sergio flex gap-4 items-start">
+<div class="text-4xl">☕</div>
+<div>
+<h4 class="text-xl font-bold text-[#F59E0B]">3. Sérgio (O Cliente Fiel)</h4>
+<p class="text-sm text-gray-600 mt-1">50 anos. Solitário, cansado, busca afeto no atendimento.</p>
+<div class="mt-2 text-xs font-semibold bg-amber-50 text-amber-700 inline-block px-2 py-1 rounded">Foco: Acolhimento & Humanização da Ana</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl shadow-lg p-8">
+<h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Intensidade das Dores por Persona</h3>
+<div class="chart-container" style="max-width: 800px;">
+<canvas id="barChart"></canvas>
+</div>
+<p class="text-center mt-6 text-sm text-gray-500">
+<strong class="text-gray-800">Diretriz Criativa:</strong> As copys (textos) dos posts direcionados ao Ricardo devem focar em "Tensão" e "Ansiedade". Para Helena, a palavra-chave é "Desconexão". Para o Sérgio, o foco é suprir o "Vazio/Solidão".
+</p>
+</div>
+</section>
+
+<section id="comportamento" class="mb-20">
+<div class="mb-8">
+<h2 class="text-3xl font-bold text-gray-900 border-l-4 border-purple-600 pl-4">Análise Comportamental: Idade, Sigilo e Estresse</h2>
+<p class="mt-4 text-gray-700 text-lg leading-relaxed max-w-4xl">
+Para adequar a estrutura física do Templo (como o estacionamento privativo) e o tom de voz do atendimento online, cruzamos três variáveis críticas: A idade do paciente, a necessidade que ele tem de anonimato/sigilo ao frequentar o espaço, e a carga de estresse que carrega.
+</p>
+</div>
+<div class="bg-white rounded-2xl shadow-lg p-6 overflow-hidden">
+<div id="plotlyScatter" style="width: 100%; height: 500px;"></div>
+<p class="text-center mt-4 text-sm text-gray-600 max-w-3xl mx-auto">
+<strong class="text-gray-900">Leitura do Gráfico:</strong> O eixo Y demonstra a necessidade de sigilo, vital para Ricardo. O tamanho da bolha representa a carga de estresse (Helena e Ricardo possuem as maiores cargas). O eixo X mostra a faixa etária. O Templo do Sentir precisa operar como um "Bunker" de relaxamento absoluto para os perfis superiores.
+</p>
+</div>
+</section>
+
+<section id="jornada" class="mb-20">
+<div class="mb-8">
+<h2 class="text-3xl font-bold text-gray-900 border-l-4 border-purple-600 pl-4">Jornada de Conversão no Instagram</h2>
+<p class="mt-4 text-gray-700 text-lg leading-relaxed max-w-4xl">
+Abaixo, apresentamos o funil estruturado usando a metodologia de marketing de conteúdo, desenhado especificamente para converter clientes que possuem objeções quanto à massagem tântrica, transformando-os em clientes premium.
+</p>
+</div>
+
+<div class="flex flex-col md:flex-row items-center justify-between gap-4 md:gap-2">
+<div class="flex-1 bg-gray-50 border-2 border-gray-200 rounded-xl p-6 text-center relative w-full">
+<div class="text-3xl mb-3">🧲</div>
+<h4 class="font-bold text-gray-800 text-lg">1. Atração</h4>
+<p class="text-xs text-gray-500 mt-2">Vídeos sensoriais de alta qualidade (ASMR, ambiente, estética limpa).</p>
+</div>
+<div class="text-3xl text-gray-400 rotate-90 md:rotate-0">➔</div>
+<div class="flex-1 bg-blue-50 border-2 border-blue-200 rounded-xl p-6 text-center relative w-full">
+<div class="text-3xl mb-3">🛡️</div>
+<h4 class="font-bold text-blue-800 text-lg">2. Desmistificação</h4>
+<p class="text-xs text-blue-600 mt-2">Posts educativos: "O que é", foco em fisiologia e ambiente sério.</p>
+</div>
+<div class="text-3xl text-gray-400 rotate-90 md:rotate-0">➔</div>
+<div class="flex-1 bg-fuchsia-50 border-2 border-fuchsia-200 rounded-xl p-6 text-center relative w-full">
+<div class="text-3xl mb-3">✨</div>
+<h4 class="font-bold text-fuchsia-800 text-lg">3. Desejo</h4>
+<p class="text-xs text-fuchsia-600 mt-2">Relatos de alívio de dor, foco no carinho humanizado e autocuidado.</p>
+</div>
+<div class="text-3xl text-gray-400 rotate-90 md:rotate-0">➔</div>
+<div class="flex-1 bg-green-50 border-2 border-green-200 rounded-xl p-6 text-center relative w-full">
+<div class="text-3xl mb-3">🗓️</div>
+<h4 class="font-bold text-green-800 text-lg">4. Conversão</h4>
+<p class="text-xs text-green-600 mt-2">Chamadas claras para o Link na Bio, reforçando estacionamento e discrição.</p>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer class="bg-gray-900 py-8 text-center">
+<p class="text-gray-400 text-sm">Desenvolvido com base no planejamento estratégico "Templo do Sentir". Dados ilustrativos para alinhamento de personas.</p>
+</footer>
+
+<script>
+function wrapLabel(label, limit) {
+const words = label.split(' ');
+let lines = [];
+let currentLine = '';
+words.forEach(word => {
+if ((currentLine + word).length > limit) {
+if (currentLine) lines.push(currentLine.trim());
+currentLine = word + ' ';
+} else {
+currentLine += word + ' ';
+}
+});
+if (currentLine) lines.push(currentLine.trim());
+return lines;
+}
+
+const rawLabelsRadar = ["Educação e Autoridade Técnica", "Vídeos Sensoriais e ASMR", "Acolhimento e Humanização", "Discrição do Ambiente", "Quebra de Objeções"];
+const wrappedLabelsRadar = rawLabelsRadar.map(label => wrapLabel(label, 16));
+
+const rawLabelsBar = ["Tensão Física e Muscular", "Mente Agitada e Insônia", "Desconexão Corporal", "Solidão e Vazio"];
+const wrappedLabelsBar = rawLabelsBar.map(label => wrapLabel(label, 16));
+
+const tooltipConfig = {
+tooltip: {
+callbacks: {
+title: function(tooltipItems) {
+const item = tooltipItems[0];
+let label = item.chart.data.labels[item.dataIndex];
+if (Array.isArray(label)) {
+return label.join(' ');
+} else {
+return label;
+}
+}
+}
+}
+};
+
+const ctxAudience = document.getElementById('audienceChart').getContext('2d');
+new Chart(ctxAudience, {
+type: 'doughnut',
+data: {
+labels: ['Ricardo (Executivo)', 'Helena (Autocuidado)', 'Sérgio (Base Fiel)'],
+datasets: [{
+data: [40, 40, 20],
+backgroundColor: ['#2563EB', '#D946EF', '#F59E0B'],
+borderWidth: 0,
+hoverOffset: 10
+}]
+},
+options: {
+responsive: true,
+maintainAspectRatio: false,
+cutout: '65%',
+plugins: {
+legend: { position: 'bottom', labels: { padding: 20, font: { family: 'Inter' } } },
+...tooltipConfig
+}
+}
+});
+
+const ctxRadar = document.getElementById('radarChart').getContext('2d');
+new Chart(ctxRadar, {
+type: 'radar',
+data: {
+labels: wrappedLabelsRadar,
+datasets: [
+{
+label: 'Ricardo',
+data: [95, 30, 50, 100, 90],
+backgroundColor: 'rgba(37, 99, 235, 0.2)',
+borderColor: '#2563EB',
+pointBackgroundColor: '#2563EB',
+borderWidth: 2
+},
+{
+label: 'Helena',
+data: [40, 95, 70, 60, 30],
+backgroundColor: 'rgba(217, 70, 239, 0.2)',
+borderColor: '#D946EF',
+pointBackgroundColor: '#D946EF',
+borderWidth: 2
+},
+{
+label: 'Sérgio',
+data: [20, 50, 95, 30, 20],
+backgroundColor: 'rgba(245, 158, 11, 0.2)',
+borderColor: '#F59E0B',
+pointBackgroundColor: '#F59E0B',
+borderWidth: 2
+}
+]
+},
+options: {
+responsive: true,
+maintainAspectRatio: false,
+scales: {
+r: {
+angleLines: { color: 'rgba(0,0,0,0.1)' },
+grid: { color: 'rgba(0,0,0,0.1)' },
+pointLabels: { font: { family: 'Inter', size: 11 }, color: '#475569' },
+ticks: { display: false }
+}
+},
+plugins: {
+legend: { position: 'bottom' },
+...tooltipConfig
+}
+}
+});
+
+const ctxBar = document.getElementById('barChart').getContext('2d');
+new Chart(ctxBar, {
+type: 'bar',
+data: {
+labels: wrappedLabelsBar,
+datasets: [
+{
+label: 'Ricardo',
+data: [90, 85, 40, 30],
+backgroundColor: '#2563EB',
+borderRadius: 4
+},
+{
+label: 'Helena',
+data: [75, 90, 95, 40],
+backgroundColor: '#D946EF',
+borderRadius: 4
+},
+{
+label: 'Sérgio',
+data: [50, 40, 50, 95],
+backgroundColor: '#F59E0B',
+borderRadius: 4
+}
+]
+},
+options: {
+responsive: true,
+maintainAspectRatio: false,
+scales: {
+y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' } },
+x: { grid: { display: false }, ticks: { font: { family: 'Inter', size: 11 } } }
+},
+plugins: {
+legend: { position: 'top' },
+...tooltipConfig
+}
+}
+});
+
+const plotlyData = [{
+x: [50, 40, 50],
+y: [95, 60, 20],
+mode: 'markers+text',
+type: 'scattergl',
+text: ['Ricardo', 'Helena', 'Sérgio'],
+textposition: 'top center',
+textfont: { family: 'Inter', size: 14, color: '#1E293B' },
+marker: {
+size: [60, 55, 30],
+color: ['#2563EB', '#D946EF', '#F59E0B'],
+opacity: 0.8,
+line: { width: 2, color: '#fff' }
+}
+}];
+
+const plotlyLayout = {
+title: { text: '', font: { family: 'Inter' } },
+xaxis: { title: { text: 'Faixa Etária (Anos)', font: { family: 'Inter' } }, range: [35, 60], gridcolor: '#e2e8f0' },
+yaxis: { title: { text: 'Necessidade de Sigilo / Privacidade', font: { family: 'Inter' } }, range: [0, 110], gridcolor: '#e2e8f0' },
+paper_bgcolor: 'rgba(0,0,0,0)',
+plot_bgcolor: 'rgba(0,0,0,0)',
+margin: { t: 20, l: 60, r: 40, b: 60 },
+hovermode: 'closest'
+};
+
+const plotlyConfig = {
+displayModeBar: false,
+responsive: true
+};
+
+Plotly.newPlot('plotlyScatter', plotlyData, plotlyLayout, plotlyConfig);
+</script>
+</body>
+</html>
